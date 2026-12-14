@@ -8,7 +8,7 @@ An area of land use from OpenStreetMap tagged with landuse=*. Describes the prim
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/swagger.yaml)
 
 ### Examples
 

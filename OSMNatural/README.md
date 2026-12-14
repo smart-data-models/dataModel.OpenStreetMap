@@ -8,7 +8,7 @@ A natural feature from OpenStreetMap tagged with natural=*. Describes geographic
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMNatural/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMNatural/swagger.yaml)
 
 ### Examples
 

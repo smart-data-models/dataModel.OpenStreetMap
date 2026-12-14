@@ -8,7 +8,7 @@ A road or path element from OpenStreetMap tagged with the highway key. Represent
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/swagger.yaml)
 
 ### Examples
 

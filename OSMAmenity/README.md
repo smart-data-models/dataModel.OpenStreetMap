@@ -8,7 +8,7 @@ A facility or amenity from OpenStreetMap tagged with amenity=*. Represents place
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/swagger.yaml)
 
 ### Examples
 

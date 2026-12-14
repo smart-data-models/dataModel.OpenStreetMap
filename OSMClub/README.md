@@ -7,7 +7,7 @@ Version: 0.0.1
 Social, sports, or interest-based clubs from OpenStreetMap tagged with club=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMClub/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMClub/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMClub/doc/spec.md)
 
