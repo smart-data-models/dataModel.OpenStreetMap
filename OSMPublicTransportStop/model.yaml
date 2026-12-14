@@ -458,8 +458,8 @@ OSMPublicTransportStop:
     wheelchair:
       description: Indicates the level of wheelchair accessibility at this stop. Enum:'yes, no, limited'
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - limited
       type: string
       x-ngsi:
@@ -474,7 +474,7 @@ OSMPublicTransportStop:
     - publicTransportType
   type: object
   x-derived-from: https://wiki.openstreetmap.org/wiki/Key:public_transport
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMPublicTransportStop/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/schema.json
   x-model-tags: OSM OpenStreetMap Transportation PublicTransport

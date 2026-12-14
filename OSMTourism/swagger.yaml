@@ -1,52 +1,147 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/swagger.yaml
+info:
+  title: OSMTourism
+  description: A tourist attraction or tourism-related facility from OpenStreetMap tagged with tourism=*. Includes hotels, museums, viewpoints, artworks, etc
+  version: 0.0.1
+externalDocs:
+  description: OSMTourism data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMTourism
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMTourismEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMTourism
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMTourism'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMTourism:way:1122334455
+                    type: OSMTourism
+                    osmId: 1122334455
+                    osmType: way
+                    osmLastModified: '2023-08-10T14:20:00Z'
+                    name: Museo del Prado
+                    tourismType: museum
+                    fee: true
+                    wheelchair: 'yes'
+                    address:
+                      streetAddress: Paseo del Prado
+                      addressCity: Madrid
+                      postalCode: '28014'
+                      addressCountry: ES
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.6926
+                          - 40.4137
+                        - - -3.6915
+                          - 40.4137
+                        - - -3.6915
+                          - 40.413
+                        - - -3.6926
+                          - 40.413
+                        - - -3.6926
+                          - 40.4137
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/1122334455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMTourism:way:1122334455
+                    type: OSMTourism
+                    osmId:
+                      type: Property
+                      value: 1122334455
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-08-10T14:20:00Z'
+                    name:
+                      type: Property
+                      value: Museo del Prado
+                    tourismType:
+                      type: Property
+                      value: museum
+                    fee:
+                      type: Property
+                      value: true
+                    wheelchair:
+                      type: Property
+                      value: 'yes'
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Paseo del Prado
+                        addressCity: Madrid
+                        postalCode: '28014'
+                        addressCountry: ES
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.6926
+                            - 40.4137
+                          - - -3.6915
+                            - 40.4137
+                          - - -3.6915
+                            - 40.413
+                          - - -3.6926
+                            - 40.413
+                          - - -3.6926
+                            - 40.4137
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/1122334455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMTourism:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/model.yaml#OSMTourism"
-info:
-  description: |
-    A tourist attraction or tourism-related facility from OpenStreetMap tagged with tourism=*. Includes hotels, museums, viewpoints, artworks, etc
-  title: OSMTourism
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMTourism
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMTourism/model.yaml#/OSMTourism

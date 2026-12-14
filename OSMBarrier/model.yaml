@@ -4,8 +4,8 @@ OSMBarrier:
     access:
       description: Access restrictions for the barrier or gate
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
       type: string
@@ -96,7 +96,7 @@ OSMBarrier:
         - lift_gate
         - swing_gate
         - wire_fence
-        - 'yes'
+        - yes
       type: string
       x-ngsi:
         model: https://wiki.openstreetmap.org/wiki/Key:barrier

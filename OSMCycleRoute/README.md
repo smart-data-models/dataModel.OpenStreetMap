@@ -8,7 +8,7 @@ A dedicated cycling infrastructure element from OpenStreetMap. Represents cycle 
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCycleRoute/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCycleRoute/swagger.yaml)
 
 ### Examples
 

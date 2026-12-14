@@ -4,8 +4,8 @@ OSMMilitary:
     access:
       description: Access restrictions for the site
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
       type: string
@@ -327,7 +327,7 @@ OSMMilitary:
         - office
         - range
         - training_area
-        - 'yes'
+        - yes
       type: string
       x-ngsi:
         model: https://wiki.openstreetmap.org/wiki/Key:military

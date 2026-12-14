@@ -339,7 +339,7 @@ OSMOffice:
         - telecommunication
         - travel_agent
         - water_utility
-        - 'yes'
+        - yes
       type: string
       x-ngsi:
         model: https://wiki.openstreetmap.org/wiki/Key:office

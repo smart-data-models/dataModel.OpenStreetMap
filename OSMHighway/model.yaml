@@ -4,8 +4,8 @@ OSMHighway:
     access:
       description: General access restriction for the road
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
         - destination
@@ -545,7 +545,7 @@ OSMHighway:
     - highwayType
   type: object
   x-derived-from: https://wiki.openstreetmap.org/wiki/Key:highway
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMHighway/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/schema.json
   x-model-tags: OSM OpenStreetMap Transportation

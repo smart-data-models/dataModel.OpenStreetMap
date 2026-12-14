@@ -1,52 +1,137 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMIndoor: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/model.yaml#/OSMIndoor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/swagger.yaml
 info:
-  description:  |
-    Indoor features from OpenStreetMap tagged with indoor=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMIndoor
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: Indoor features from OpenStreetMap tagged with indoor=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMIndoor data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMIndoor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMIndoorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMIndoor
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMIndoor
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMIndoor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/examples/example.json"
+                  - id: urn:ngsi-ld:OSMIndoor:way:77884455
+                    type: OSMIndoor
+                    osmId: 77884455
+                    osmType: way
+                    osmLastModified: '2024-03-01T15:00:00Z'
+                    name: Classroom 301
+                    indoorType: room
+                    level: '3'
+                    roomType: classroom
+                    ref: '301'
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.705
+                          - 40.42
+                        - - -3.704
+                          - 40.42
+                        - - -3.704
+                          - 40.4195
+                        - - -3.705
+                          - 40.4195
+                        - - -3.705
+                          - 40.42
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/77884455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMIndoor:way:77884455
+                    type: OSMIndoor
+                    osmId:
+                      type: Property
+                      value: 77884455
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value: '2024-03-01T15:00:00Z'
+                    name:
+                      type: Property
+                      value: Classroom 301
+                    indoorType:
+                      type: Property
+                      value: room
+                    level:
+                      type: Property
+                      value: '3'
+                    roomType:
+                      type: Property
+                      value: classroom
+                    ref:
+                      type: Property
+                      value: '301'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.705
+                            - 40.42
+                          - - -3.704
+                            - 40.42
+                          - - -3.704
+                            - 40.4195
+                          - - -3.705
+                            - 40.4195
+                          - - -3.705
+                            - 40.42
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/77884455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMIndoor:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMIndoor/model.yaml#/OSMIndoor

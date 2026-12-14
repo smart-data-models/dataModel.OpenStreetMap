@@ -7,7 +7,7 @@ Version: 0.0.1
 An aeroway feature from OpenStreetMap tagged with aeroway=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMAeroway/doc/spec.md)
 

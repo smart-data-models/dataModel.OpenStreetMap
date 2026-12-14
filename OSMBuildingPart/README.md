@@ -8,7 +8,7 @@ A part or section of a building from OpenStreetMap tagged with building:part=*. 
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/swagger.yaml)
 
 ### Examples
 

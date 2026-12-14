@@ -4,8 +4,8 @@ OSMParkingArea:
     access:
       description: Access restriction for the parking facility
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
         - customers
@@ -467,8 +467,8 @@ OSMParkingArea:
     wheelchair:
       description: Availability of wheelchair-accessible parking spaces
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - limited
       type: string
       x-ngsi:

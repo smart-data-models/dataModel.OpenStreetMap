@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMPower: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/model.yaml#/OSMPower"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/swagger.yaml
 info:
-  description:  |
-    Facilities for generation and distribution of electrical power from OpenStreetMap tagged with power=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMPower
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: Facilities for generation and distribution of electrical power from OpenStreetMap tagged with power=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMPower data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMPower
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMPowerEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMPower
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMPower
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMPower'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/examples/example.json"
+                  - id: urn:ngsi-ld:OSMPower:way:4556677
+                    type: OSMPower
+                    osmId: 4556677
+                    osmType: way
+                    osmLastModified: '2023-01-10T09:30:00Z'
+                    name: Línea Alta Tensión San Sebastián de los Reyes
+                    powerType: line
+                    voltage: 400000.0
+                    cables: 6
+                    operator: Red Eléctrica de España
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.63
+                        - 40.54
+                      - - -3.62
+                        - 40.535
+                      - - -3.61
+                        - 40.525
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/4556677
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMPower:way:4556677
+                    type: OSMPower
+                    osmId:
+                      type: Property
+                      value: 4556677
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value: '2023-01-10T09:30:00Z'
+                    name:
+                      type: Property
+                      value: Línea Alta Tensión San Sebastián de los Reyes
+                    powerType:
+                      type: Property
+                      value: line
+                    voltage:
+                      type: Property
+                      value: 400000.0
+                    cables:
+                      type: Property
+                      value: 6
+                    operator:
+                      type: Property
+                      value: Red Eléctrica de España
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.63
+                          - 40.54
+                        - - -3.62
+                          - 40.535
+                        - - -3.61
+                          - 40.525
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/4556677
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMPower:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPower/model.yaml#/OSMPower

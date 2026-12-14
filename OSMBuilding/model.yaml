@@ -4,8 +4,8 @@ OSMBuilding:
     access:
       description: General access restriction to the building
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
         - customers
@@ -162,7 +162,7 @@ OSMBuilding:
         - transportation
         - university
         - warehouse
-        - 'yes'
+        - yes
       type: string
       x-ngsi:
         model: https://wiki.openstreetmap.org/wiki/Key:building
@@ -545,8 +545,8 @@ OSMBuilding:
     wheelchair:
       description: Level of wheelchair accessibility of the building
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - limited
       type: string
       x-ngsi:

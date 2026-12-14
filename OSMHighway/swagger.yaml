@@ -1,52 +1,157 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/swagger.yaml
+info:
+  title: OSMHighway
+  description: A road or path element from OpenStreetMap tagged with the highway key. Represents all types of roads, from motorways to footpaths, as defined by the OSM highway taxonomy.
+  version: 0.0.1
+externalDocs:
+  description: OSMHighway data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMHighway
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMHighwayEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMHighway
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMHighway'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMHighway:way:5837156
+                    type: OSMHighway
+                    osmId: 5837156
+                    osmType: way
+                    osmLastModified: '2023-06-14T10:22:00Z'
+                    name: Gran Vía
+                    ref: M-30
+                    highwayType: primary
+                    maxSpeed: 50
+                    lanes: 4
+                    oneway: false
+                    surface: asphalt
+                    lit: true
+                    sidewalk: both
+                    cyclewayPresent: true
+                    widthMeters: 30
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.7024
+                        - 40.4192
+                      - - -3.701
+                        - 40.4196
+                      - - -3.699
+                        - 40.42
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/5837156
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMHighway:way:5837156
+                    type: OSMHighway
+                    osmId:
+                      type: Property
+                      value: 5837156
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-06-14T10:22:00Z'
+                    name:
+                      type: Property
+                      value: Gran Vía
+                    ref:
+                      type: Property
+                      value: M-30
+                    highwayType:
+                      type: Property
+                      value: primary
+                    maxSpeed:
+                      type: Property
+                      value: 50
+                      unitCode: KMH
+                    lanes:
+                      type: Property
+                      value: 4
+                    oneway:
+                      type: Property
+                      value: false
+                    surface:
+                      type: Property
+                      value: asphalt
+                    lit:
+                      type: Property
+                      value: true
+                    sidewalk:
+                      type: Property
+                      value: both
+                    cyclewayPresent:
+                      type: Property
+                      value: true
+                    widthMeters:
+                      type: Property
+                      value: 30
+                      unitCode: MTR
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.7024
+                          - 40.4192
+                        - - -3.701
+                          - 40.4196
+                        - - -3.699
+                          - 40.42
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/5837156
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMHighway:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/model.yaml#OSMHighway"
-info:
-  description: |
-    A road or path element from OpenStreetMap tagged with the highway key. Represents all types of roads, from motorways to footpaths, as defined by the OSM highway taxonomy.
-  title: OSMHighway
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMHighway
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMHighway/model.yaml#/OSMHighway

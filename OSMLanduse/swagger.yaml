@@ -1,52 +1,127 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/swagger.yaml
+info:
+  title: OSMLanduse
+  description: An area of land use from OpenStreetMap tagged with landuse=*. Describes the primary human purpose or use of an area of land
+  version: 0.0.1
+externalDocs:
+  description: OSMLanduse data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMLanduse
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMLanduseEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMLanduse
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMLanduse'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMLanduse:relation:65432198
+                    type: OSMLanduse
+                    osmId: 65432198
+                    osmType: relation
+                    osmLastModified: '2023-01-10T08:00:00Z'
+                    name: Zona Residencial Chamberí
+                    landuseType: residential
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.71
+                          - 40.43
+                        - - -3.7
+                          - 40.43
+                        - - -3.7
+                          - 40.42
+                        - - -3.71
+                          - 40.42
+                        - - -3.71
+                          - 40.43
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/relation/65432198
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMLanduse:relation:65432198
+                    type: OSMLanduse
+                    osmId:
+                      type: Property
+                      value: 65432198
+                    osmType:
+                      type: Property
+                      value: relation
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-01-10T08:00:00Z'
+                    name:
+                      type: Property
+                      value: Zona Residencial Chamberí
+                    landuseType:
+                      type: Property
+                      value: residential
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.71
+                            - 40.43
+                          - - -3.7
+                            - 40.43
+                          - - -3.7
+                            - 40.42
+                          - - -3.71
+                            - 40.42
+                          - - -3.71
+                            - 40.43
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/relation/65432198
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMLanduse:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/model.yaml#OSMLanduse"
-info:
-  description: |
-    An area of land use from OpenStreetMap tagged with landuse=*. Describes the primary human purpose or use of an area of land
-  title: OSMLanduse
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMLanduse
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMLanduse/model.yaml#/OSMLanduse

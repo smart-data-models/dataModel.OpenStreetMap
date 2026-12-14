@@ -1,52 +1,147 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/swagger.yaml
+info:
+  title: OSMPublicTransportStop
+  description: A public transport stop, station, platform or boarding point from OpenStreetMap. Represents nodes and areas where passengers board or alight from public transport services, tagged with public_transport=* or specific mode tags.
+  version: 0.0.1
+externalDocs:
+  description: OSMPublicTransportStop data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMPublicTransportStop
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMPublicTransportStopEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMPublicTransportStop
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMPublicTransportStop'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMPublicTransportStop:node:441728803
+                    type: OSMPublicTransportStop
+                    osmId: 441728803
+                    osmType: node
+                    osmLastModified: '2023-09-21T08:30:00Z'
+                    name: Sol - Puerta del Sol
+                    publicTransportType: station
+                    transportMode:
+                    - subway
+                    - bus
+                    network: Metro de Madrid
+                    operator: Metro de Madrid
+                    ref: SOL
+                    shelter: true
+                    bench: true
+                    wheelchair: 'yes'
+                    tactilePaving: true
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.7037
+                      - 40.4167
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/node/441728803
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMPublicTransportStop:node:441728803
+                    type: OSMPublicTransportStop
+                    osmId:
+                      type: Property
+                      value: 441728803
+                    osmType:
+                      type: Property
+                      value: node
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-09-21T08:30:00Z'
+                    name:
+                      type: Property
+                      value: Sol - Puerta del Sol
+                    publicTransportType:
+                      type: Property
+                      value: station
+                    transportMode:
+                      type: Property
+                      value:
+                      - subway
+                      - bus
+                    network:
+                      type: Property
+                      value: Metro de Madrid
+                    operator:
+                      type: Property
+                      value: Metro de Madrid
+                    ref:
+                      type: Property
+                      value: SOL
+                    shelter:
+                      type: Property
+                      value: true
+                    bench:
+                      type: Property
+                      value: true
+                    wheelchair:
+                      type: Property
+                      value: 'yes'
+                    tactilePaving:
+                      type: Property
+                      value: true
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.7037
+                        - 40.4167
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/node/441728803
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMPublicTransportStop:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/model.yaml#OSMPublicTransportStop"
-info:
-  description: |
-    A public transport stop, station, platform or boarding point from OpenStreetMap. Represents nodes and areas where passengers board or alight from public transport services, tagged with public_transport=* or specific mode tags.
-  title: OSMPublicTransportStop
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMPublicTransportStop
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMPublicTransportStop/model.yaml#/OSMPublicTransportStop

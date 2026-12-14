@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMAeroway: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/model.yaml#/OSMAeroway"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/swagger.yaml
 info:
-  description:  |
-    An aeroway feature from OpenStreetMap tagged with aeroway=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMAeroway
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: An aeroway feature from OpenStreetMap tagged with aeroway=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMAeroway data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMAeroway
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMAerowayEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMAeroway
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMAeroway
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMAeroway'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/examples/example.json"
+                  - id: urn:ngsi-ld:OSMAeroway:way:123123123
+                    type: OSMAeroway
+                    osmId: 123123123
+                    osmType: way
+                    osmLastModified: '2024-03-12T08:00:00Z'
+                    name: Adolfo Suárez Madrid-Barajas Pista 36L/18R
+                    aerowayType: runway
+                    surface: asphalt
+                    ref: 36L/18R
+                    lengthMeters: 4350.0
+                    widthMeters: 60.0
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.5786
+                        - 40.4851
+                      - - -3.5784
+                        - 40.5244
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/123123123
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMAeroway:way:123123123
+                    type: OSMAeroway
+                    osmId:
+                      type: Property
+                      value: 123123123
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value: '2024-03-12T08:00:00Z'
+                    name:
+                      type: Property
+                      value: Adolfo Suárez Madrid-Barajas Pista 36L/18R
+                    aerowayType:
+                      type: Property
+                      value: runway
+                    surface:
+                      type: Property
+                      value: asphalt
+                    ref:
+                      type: Property
+                      value: 36L/18R
+                    lengthMeters:
+                      type: Property
+                      value: 4350.0
+                    widthMeters:
+                      type: Property
+                      value: 60.0
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.5786
+                          - 40.4851
+                        - - -3.5784
+                          - 40.5244
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/123123123
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMAeroway:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAeroway/model.yaml#/OSMAeroway

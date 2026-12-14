@@ -1,52 +1,132 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/swagger.yaml
+info:
+  title: OSMWaterway
+  description: A waterway from OpenStreetMap tagged with waterway=*. Describes rivers, streams, canals, drains, and other water courses
+  version: 0.0.1
+externalDocs:
+  description: OSMWaterway data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMWaterway
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMWaterwayEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMWaterway
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMWaterway'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMWaterway:way:5544332211
+                    type: OSMWaterway
+                    osmId: 5544332211
+                    osmType: way
+                    osmLastModified: '2023-04-10T12:00:00Z'
+                    name: Río Manzanares
+                    waterwayType: river
+                    intermittent: false
+                    widthMeters: 35.5
+                    boat: 'no'
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.7225
+                        - 40.4074
+                      - - -3.72
+                        - 40.402
+                      - - -3.715
+                        - 40.395
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/5544332211
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMWaterway:way:5544332211
+                    type: OSMWaterway
+                    osmId:
+                      type: Property
+                      value: 5544332211
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-04-10T12:00:00Z'
+                    name:
+                      type: Property
+                      value: Río Manzanares
+                    waterwayType:
+                      type: Property
+                      value: river
+                    intermittent:
+                      type: Property
+                      value: false
+                    widthMeters:
+                      type: Property
+                      value: 35.5
+                      unitCode: MTR
+                    boat:
+                      type: Property
+                      value: 'no'
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.7225
+                          - 40.4074
+                        - - -3.72
+                          - 40.402
+                        - - -3.715
+                          - 40.395
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/5544332211
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMWaterway:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/model.yaml#OSMWaterway"
-info:
-  description: |
-    A waterway from OpenStreetMap tagged with waterway=*. Describes rivers, streams, canals, drains, and other water courses
-  title: OSMWaterway
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMWaterway
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/model.yaml#/OSMWaterway

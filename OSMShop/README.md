@@ -8,7 +8,7 @@ A shop or retail store from OpenStreetMap tagged with shop=*. Represents establi
 
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMShop/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMShop/swagger.yaml)
 
 ### Examples
 
