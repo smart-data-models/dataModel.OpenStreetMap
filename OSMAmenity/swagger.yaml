@@ -1,52 +1,149 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/swagger.yaml
+info:
+  title: OSMAmenity
+  description: A facility or amenity from OpenStreetMap tagged with amenity=*. Represents places of public or private use such as restaurants, schools, hospitals, banks, etc
+  version: 0.0.1
+externalDocs:
+  description: OSMAmenity data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMAmenity
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMAmenityEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMAmenity
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMAmenity'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMAmenity:node:1234567890
+                    type: OSMAmenity
+                    osmId: 1234567890
+                    osmType: node
+                    osmLastModified: '2023-10-15T09:30:00Z'
+                    name: Casa Botín
+                    amenityType: restaurant
+                    cuisine: regional
+                    outdoorSeating: false
+                    wheelchair: 'no'
+                    openingHours: Mo-Su 13:00-16:00, 20:00-23:30
+                    phone: +34 913 66 42 17
+                    website: https://www.botin.es/
+                    address:
+                      streetAddress: Calle de los Cuchilleros
+                      houseNumber: '17'
+                      addressCity: Madrid
+                      postalCode: '28005'
+                      addressCountry: ES
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.7077
+                      - 40.4137
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/node/1234567890
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMAmenity:node:1234567890
+                    type: OSMAmenity
+                    osmId:
+                      type: Property
+                      value: 1234567890
+                    osmType:
+                      type: Property
+                      value: node
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-10-15T09:30:00Z'
+                    name:
+                      type: Property
+                      value: Casa Botín
+                    amenityType:
+                      type: Property
+                      value: restaurant
+                    cuisine:
+                      type: Property
+                      value: regional
+                    outdoorSeating:
+                      type: Property
+                      value: false
+                    wheelchair:
+                      type: Property
+                      value: 'no'
+                    openingHours:
+                      type: Property
+                      value: Mo-Su 13:00-16:00, 20:00-23:30
+                    phone:
+                      type: Property
+                      value: +34 913 66 42 17
+                    website:
+                      type: Property
+                      value: https://www.botin.es/
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Calle de los Cuchilleros
+                        houseNumber: '17'
+                        addressCity: Madrid
+                        postalCode: '28005'
+                        addressCountry: ES
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.7077
+                        - 40.4137
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/node/1234567890
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMAmenity:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/model.yaml#OSMAmenity"
-info:
-  description: |
-    A facility or amenity from OpenStreetMap tagged with amenity=*. Represents places of public or private use such as restaurants, schools, hospitals, banks, etc
-  title: OSMAmenity
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMAmenity
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAmenity/model.yaml#/OSMAmenity

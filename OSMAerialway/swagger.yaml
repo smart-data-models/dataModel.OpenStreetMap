@@ -1,52 +1,128 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/swagger.yaml
+info:
+  title: OSMAerialway
+  description: An aerial transport or lift from OpenStreetMap tagged with aerialway=*. Describes cable cars, gondolas, chair lifts, and drag lifts
+  version: 0.0.1
+externalDocs:
+  description: OSMAerialway data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMAerialway
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMAerialwayEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMAerialway
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMAerialway'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMAerialway:way:22334455
+                    type: OSMAerialway
+                    osmId: 22334455
+                    osmType: way
+                    osmLastModified: '2022-12-11T14:30:00Z'
+                    name: Teleférico de Madrid
+                    aerialwayType: gondola
+                    occupancy: 6
+                    duration: 11.0
+                    operator: EMT Madrid
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.7248
+                        - 40.4243
+                      - - -3.7431
+                        - 40.4207
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/22334455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMAerialway:way:22334455
+                    type: OSMAerialway
+                    osmId:
+                      type: Property
+                      value: 22334455
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2022-12-11T14:30:00Z'
+                    name:
+                      type: Property
+                      value: Teleférico de Madrid
+                    aerialwayType:
+                      type: Property
+                      value: gondola
+                    occupancy:
+                      type: Property
+                      value: 6
+                    duration:
+                      type: Property
+                      value: 11.0
+                      unitCode: MIN
+                    operator:
+                      type: Property
+                      value: EMT Madrid
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.7248
+                          - 40.4243
+                        - - -3.7431
+                          - 40.4207
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/22334455
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMAerialway:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/model.yaml#OSMAerialway"
-info:
-  description: |
-    An aerial transport or lift from OpenStreetMap tagged with aerialway=*. Describes cable cars, gondolas, chair lifts, and drag lifts
-  title: OSMAerialway
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMAerialway
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/model.yaml#/OSMAerialway

@@ -1,52 +1,121 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMBarrier: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/model.yaml#/OSMBarrier"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/swagger.yaml
 info:
-  description:  |
-    Barriers and physical obstructions from OpenStreetMap tagged with barrier=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMBarrier
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: Barriers and physical obstructions from OpenStreetMap tagged with barrier=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMBarrier data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMBarrier
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMBarrierEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMBarrier
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMBarrier
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMBarrier'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/examples/example.json"
+                  - id: urn:ngsi-ld:OSMBarrier:way:77665544
+                    type: OSMBarrier
+                    osmId: 77665544
+                    osmType: way
+                    osmLastModified: '2023-08-10T14:30:00Z'
+                    name: Valla del Parque del Retiro
+                    barrierType: fence
+                    height: 2.5
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.6825
+                        - 40.413
+                      - - -3.682
+                        - 40.414
+                      - - -3.6815
+                        - 40.415
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/77665544
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMBarrier:way:77665544
+                    type: OSMBarrier
+                    osmId:
+                      type: Property
+                      value: 77665544
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value: '2023-08-10T14:30:00Z'
+                    name:
+                      type: Property
+                      value: Valla del Parque del Retiro
+                    barrierType:
+                      type: Property
+                      value: fence
+                    height:
+                      type: Property
+                      value: 2.5
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.6825
+                          - 40.413
+                        - - -3.682
+                          - 40.414
+                        - - -3.6815
+                          - 40.415
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/77665544
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMBarrier:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBarrier/model.yaml#/OSMBarrier

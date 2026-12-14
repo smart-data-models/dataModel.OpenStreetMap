@@ -68,8 +68,8 @@ OSMWaterway:
     boat:
       description: Navigation rules for boats on this waterway
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - private
         - permissive
       type: string
@@ -439,7 +439,7 @@ OSMWaterway:
     - waterwayType
   type: object
   x-derived-from: https://wiki.openstreetmap.org/wiki/Key:waterway
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMWaterway/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMWaterway/schema.json
   x-model-tags: OSM OpenStreetMap Environment Waterway

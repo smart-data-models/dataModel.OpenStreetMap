@@ -306,8 +306,8 @@ OSMShop:
     organic:
       description: Indicates if the shop sells organic products
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - only
       type: string
       x-ngsi:
@@ -438,8 +438,8 @@ OSMShop:
     wheelchair:
       description: Wheelchair accessibility
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - limited
       type: string
       x-ngsi:
@@ -454,7 +454,7 @@ OSMShop:
     - shopType
   type: object
   x-derived-from: https://wiki.openstreetmap.org/wiki/Key:shop
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMShop/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMShop/schema.json
   x-model-tags: OSM OpenStreetMap POI Shop

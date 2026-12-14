@@ -1,52 +1,192 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMBuilding: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/model.yaml#/OSMBuilding"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/swagger.yaml
 info:
-  description:  |
-    A building or group of connected buildings from OpenStreetMap tagged with building=*. Represents the physical structure of a building, including its geometry, dimensions, materials, and functional classification. For specific functions within a building (shop, amenity, etc.) additional entities should be used.
   title: OSMBuilding
-  version: "0.0.2"
-openapi: "3.0.0"
-
+  description: A building or group of connected buildings from OpenStreetMap tagged with building=*. Represents the physical structure of a building, including its geometry, dimensions, materials, and functional classification. For specific functions within a building (shop, amenity, etc.) additional entities should be used.
+  version: 0.0.2
+externalDocs:
+  description: OSMBuilding data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMBuilding
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMBuildingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMBuilding
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMBuilding
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMBuilding'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/examples/example.json"
+                  - id: urn:ngsi-ld:OSMBuilding:way:22234584
+                    type: OSMBuilding
+                    osmId: 22234584
+                    osmType: way
+                    osmLastModified: '2024-02-20T11:00:00Z'
+                    name: Hospital La Paz
+                    buildingType: hospital
+                    amenity: hospital
+                    buildingLevels: 12
+                    buildingLevelsUnderground: 2
+                    buildingHeight: 48.5
+                    roofShape: flat
+                    buildingMaterial: concrete
+                    buildingColour: '#F5F5F0'
+                    wheelchair: 'yes'
+                    access: 'yes'
+                    operator: Comunidad de Madrid
+                    startDate: '1964'
+                    address:
+                      streetAddress: Paseo de la Castellana
+                      houseNumber: '261'
+                      addressCity: Madrid
+                      postalCode: '28046'
+                      addressCountry: ES
+                    openingHours: 24/7
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.689
+                          - 40.4781
+                        - - -3.687
+                          - 40.4781
+                        - - -3.687
+                          - 40.476
+                        - - -3.689
+                          - 40.476
+                        - - -3.689
+                          - 40.4781
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/22234584
+                    - https://www.wikidata.org/wiki/Q1321393
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMBuilding:way:22234584
+                    type: OSMBuilding
+                    osmId:
+                      type: Property
+                      value: 22234584
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2024-02-20T11:00:00Z'
+                    name:
+                      type: Property
+                      value: Hospital La Paz
+                    buildingType:
+                      type: Property
+                      value: hospital
+                    amenity:
+                      type: Property
+                      value: hospital
+                    buildingLevels:
+                      type: Property
+                      value: 12
+                    buildingLevelsUnderground:
+                      type: Property
+                      value: 2
+                    buildingHeight:
+                      type: Property
+                      value: 48.5
+                      unitCode: MTR
+                    roofShape:
+                      type: Property
+                      value: flat
+                    buildingMaterial:
+                      type: Property
+                      value: concrete
+                    buildingColour:
+                      type: Property
+                      value: '#F5F5F0'
+                    wheelchair:
+                      type: Property
+                      value: 'yes'
+                    access:
+                      type: Property
+                      value: 'yes'
+                    operator:
+                      type: Property
+                      value: Comunidad de Madrid
+                    startDate:
+                      type: Property
+                      value: '1964'
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Paseo de la Castellana
+                        houseNumber: '261'
+                        addressCity: Madrid
+                        postalCode: '28046'
+                        addressCountry: ES
+                    openingHours:
+                      type: Property
+                      value: 24/7
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.689
+                            - 40.4781
+                          - - -3.687
+                            - 40.4781
+                          - - -3.687
+                            - 40.476
+                          - - -3.689
+                            - 40.476
+                          - - -3.689
+                            - 40.4781
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/22234584
+                      - https://www.wikidata.org/wiki/Q1321393
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMBuilding:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuilding/model.yaml#/OSMBuilding

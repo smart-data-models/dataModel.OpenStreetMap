@@ -1,52 +1,157 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-#
-
-
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/swagger.yaml
+info:
+  title: OSMBuildingPart
+  description: A part or section of a building from OpenStreetMap tagged with building:part=*. Used to represent buildings with varying heights, roof shapes, or materials across different sections, enabling 3D building visualisation (Simple 3D Buildings standard).
+  version: 0.0.1
+externalDocs:
+  description: OSMBuildingPart data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMBuildingPart
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOSMBuildingPartEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMBuildingPart
+      responses:
+        '200':
+          description: OK
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMBuildingPart'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMBuildingPart:way:305981241
+                    type: OSMBuildingPart
+                    osmId: 305981241
+                    osmType: way
+                    osmLastModified: '2023-07-04T16:20:00Z'
+                    name: Torre Norte - Hospital La Paz
+                    buildingPartType: 'yes'
+                    buildingLevels: 18
+                    buildingHeight: 72.0
+                    minHeight: 0.0
+                    roofShape: flat
+                    buildingColour: '#D0D0D0'
+                    buildingMaterial: concrete
+                    refBuilding: urn:ngsi-ld:OSMBuilding:way:22234584
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - -3.6887
+                          - 40.4781
+                        - - -3.6875
+                          - 40.4781
+                        - - -3.6875
+                          - 40.4773
+                        - - -3.6887
+                          - 40.4773
+                        - - -3.6887
+                          - 40.4781
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/way/305981241
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OSMBuildingPart:way:305981241
+                    type: OSMBuildingPart
+                    osmId:
+                      type: Property
+                      value: 305981241
+                    osmType:
+                      type: Property
+                      value: way
+                    osmLastModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2023-07-04T16:20:00Z'
+                    name:
+                      type: Property
+                      value: Torre Norte - Hospital La Paz
+                    buildingPartType:
+                      type: Property
+                      value: 'yes'
+                    buildingLevels:
+                      type: Property
+                      value: 18
+                    buildingHeight:
+                      type: Property
+                      value: 72.0
+                      unitCode: MTR
+                    minHeight:
+                      type: Property
+                      value: 0.0
+                      unitCode: MTR
+                    roofShape:
+                      type: Property
+                      value: flat
+                    buildingColour:
+                      type: Property
+                      value: '#D0D0D0'
+                    buildingMaterial:
+                      type: Property
+                      value: concrete
+                    refBuilding:
+                      type: Relationship
+                      object: urn:ngsi-ld:OSMBuilding:way:22234584
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.6887
+                            - 40.4781
+                          - - -3.6875
+                            - 40.4781
+                          - - -3.6875
+                            - 40.4773
+                          - - -3.6887
+                            - 40.4773
+                          - - -3.6887
+                            - 40.4781
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/way/305981241
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
 components:
   schemas:
     OSMBuildingPart:
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/model.yaml#OSMBuildingPart"
-info:
-  description: |
-    A part or section of a building from OpenStreetMap tagged with building:part=*. Used to represent buildings with varying heights, roof shapes, or materials across different sections, enabling 3D building visualisation (Simple 3D Buildings standard).
-  title: OSMBuildingPart
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OSMBuildingPart
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/examples/example-normalized.jsonld"
-          description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMBuildingPart/model.yaml#/OSMBuildingPart

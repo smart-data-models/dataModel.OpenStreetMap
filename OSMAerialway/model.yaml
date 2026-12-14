@@ -443,7 +443,7 @@ OSMAerialway:
     - aerialwayType
   type: object
   x-derived-from: https://wiki.openstreetmap.org/wiki/Key:aerialway
-  x-disclaimer: Redistribution and use in source and binary forms...
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.OpenStreetMap/blob/master/OSMAerialway/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMAerialway/schema.json
   x-model-tags: OSM OpenStreetMap Aerialway

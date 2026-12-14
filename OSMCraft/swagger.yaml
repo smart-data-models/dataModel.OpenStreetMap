@@ -1,52 +1,113 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMCraft: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/model.yaml#/OSMCraft"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/swagger.yaml
 info:
-  description:  |
-    A place for crafts and manual trades from OpenStreetMap tagged with craft=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMCraft
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: A place for crafts and manual trades from OpenStreetMap tagged with craft=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMCraft data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMCraft
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMCraftEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMCraft
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMCraft
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMCraft'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/examples/example.json"
+                  - id: urn:ngsi-ld:OSMCraft:node:11223344
+                    type: OSMCraft
+                    osmId: 11223344
+                    osmType: node
+                    osmLastModified: '2023-05-12T09:00:00Z'
+                    name: La Panadería Tradicional
+                    craftType: bakery
+                    openingHours: Mo-Fr 07:00-20:00; Sa 08:00-14:00
+                    location:
+                      type: Point
+                      coordinates:
+                      - -3.7034
+                      - 40.4169
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/node/11223344
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMCraft:node:11223344
+                    type: OSMCraft
+                    osmId:
+                      type: Property
+                      value: 11223344
+                    osmType:
+                      type: Property
+                      value: node
+                    osmLastModified:
+                      type: Property
+                      value: '2023-05-12T09:00:00Z'
+                    name:
+                      type: Property
+                      value: La Panadería Tradicional
+                    craftType:
+                      type: Property
+                      value: bakery
+                    openingHours:
+                      type: Property
+                      value: Mo-Fr 07:00-20:00; Sa 08:00-14:00
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -3.7034
+                        - 40.4169
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/node/11223344
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMCraft:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMCraft/model.yaml#/OSMCraft

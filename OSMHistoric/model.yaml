@@ -119,7 +119,7 @@ OSMHistoric:
         - building
         - tomb
         - citywalls
-        - 'yes'
+        - yes
       type: string
       x-ngsi:
         model: https://wiki.openstreetmap.org/wiki/Key:historic

@@ -68,8 +68,8 @@ OSMPlace:
     capital:
       description: Indicates if the place is a capital (4=territory/region, 2=country)
       enum:
-        - 'yes'
-        - 'no'
+        - yes
+        - no
         - '4'
         - '2'
       type: string

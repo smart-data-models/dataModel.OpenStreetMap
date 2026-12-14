@@ -1,52 +1,129 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OSMRoute: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/model.yaml#/OSMRoute"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/swagger.yaml
 info:
-  description:  |
-    Established routes from OpenStreetMap tagged with route=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
   title: OSMRoute
-  version: "0.0.1"
-openapi: "3.0.0"
-
+  description: Established routes from OpenStreetMap tagged with route=*. This data model is a derivative work based on the OpenStreetMap Wiki, licensed under CC BY-SA 2.0 by OpenStreetMap contributors.
+  version: 0.0.1
+externalDocs:
+  description: OSMRoute data model
+  url: https://github.com/smart-data-models/dataModel.OpenStreetMap/tree/master/OSMRoute
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
 paths:
   /ngsi-ld/v1/entities:
     get:
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
+      operationId: getOSMRouteEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
       parameters:
-        -
-          in: query
-          name: type
-          required: true
-          schema:
-            enum:
-              - OSMRoute
-            type: string
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OSMRoute
       responses:
-        ? "200"
-        :
+        '200':
+          description: OK
           content:
             application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OSMRoute'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
               examples:
                 keyvalues:
-                  summary: "Key-Values Pairs"
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/examples/example.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/examples/example.json"
+                  - id: urn:ngsi-ld:OSMRoute:relation:1234567
+                    type: OSMRoute
+                    osmId: 1234567
+                    osmType: relation
+                    osmLastModified: '2024-03-20T10:00:00Z'
+                    name: Consorcio Regional de Transportes de Madrid - Línea 27
+                    routeType: bus
+                    ref: '27'
+                    network: EMT Madrid
+                    operator: EMT Madrid
+                    location:
+                      type: LineString
+                      coordinates:
+                      - - -3.6917
+                        - 40.4503
+                      - - -3.6918
+                        - 40.435
+                      - - -3.692
+                        - 40.42
+                    source: https://www.openstreetmap.org
+                    seeAlso:
+                    - https://www.openstreetmap.org/relation/1234567
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
                 normalized:
-                  summary: "Normalized NGSI-LD"
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/examples/example-normalized.jsonld'
                   value:
-                    -
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/examples/example-normalized.jsonld"
-          description: OK
-      tags:
-        - ngsi-ld
-tags:
-  -
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+                  - id: urn:ngsi-ld:OSMRoute:relation:1234567
+                    type: OSMRoute
+                    osmId:
+                      type: Property
+                      value: 1234567
+                    osmType:
+                      type: Property
+                      value: relation
+                    osmLastModified:
+                      type: Property
+                      value: '2024-03-20T10:00:00Z'
+                    name:
+                      type: Property
+                      value: Consorcio Regional de Transportes de Madrid - Línea 27
+                    routeType:
+                      type: Property
+                      value: bus
+                    ref:
+                      type: Property
+                      value: '27'
+                    network:
+                      type: Property
+                      value: EMT Madrid
+                    operator:
+                      type: Property
+                      value: EMT Madrid
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: LineString
+                        coordinates:
+                        - - -3.6917
+                          - 40.4503
+                        - - -3.6918
+                          - 40.435
+                        - - -3.692
+                          - 40.42
+                    source:
+                      type: Property
+                      value: https://www.openstreetmap.org
+                    seeAlso:
+                      type: Property
+                      value:
+                      - https://www.openstreetmap.org/relation/1234567
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenStreetMap/refs/heads/master/context.jsonld
+components:
+  schemas:
+    OSMRoute:
+      $ref: https://smart-data-models.github.io/dataModel.OpenStreetMap/OSMRoute/model.yaml#/OSMRoute
